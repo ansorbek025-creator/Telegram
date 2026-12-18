@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xabar — messenjer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ Kirish / Ro'yxatdan o'tish ============ -->
+  <div id="login" class="login wallpaper">
+    <div class="login-box wide">
+      <div class="logo">✉</div>
+      <h2>Xabar</h2>
+
+      <!-- Bo'lim tanlash -->
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab active">Kirish</button>
+        <button type="button" id="tabRegister" class="tab">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- Kirish -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <label class="lbl">Gmail</label>
+        <input id="loginEmail" class="field" type="email" placeholder="ism@gmail.com" maxlength="100" autocomplete="email" />
+        <label class="lbl">Parol</label>
+        <div class="pass-wrap">
+          <input id="loginPass" class="field" type="password" placeholder="Parolingiz" autocomplete="current-password" />
+          <button type="button" class="eye" tabindex="-1" title="Parolni ko'rsatish">👁</button>
+        </div>
+        <div id="loginError" class="error"></div>
+        <button type="submit" class="btn">Kirish</button>
+        <p class="switch">Hisobingiz yo'qmi? <a href="#" data-tab="register" class="link">Ro'yxatdan o'ting</a></p>
+      </form>
+
+      <!-- Ro'yxatdan o'tish -->
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <label class="lbl">Ism va familiya</label>
+        <input id="regFirst" class="field" placeholder="Ism" maxlength="30" autocomplete="given-name" />
+        <input id="regLast" class="field" placeholder="Familiya (ixtiyoriy)" maxlength="30" autocomplete="family-name" />
+        <label class="lbl">Gmail</label>
+        <input id="regEmail" class="field" type="email" placeholder="ism@gmail.com" maxlength="100" autocomplete="email" />
+        <label class="lbl">Parol</label>
+        <div class="pass-wrap">
+          <input id="regPass" class="field" type="password" placeholder="Kamida 6 belgi" autocomplete="new-password" />
+          <button type="button" class="eye" tabindex="-1" title="Parolni ko'rsatish">👁</button>
+        </div>
+        <input id="regPass2" class="field" type="password" placeholder="Parolni takrorlang" autocomplete="new-password" />
+        <div id="registerError" class="error"></div>
+        <button type="submit" class="btn">Ro'yxatdan o'tish</button>
+        <p class="switch">Hisobingiz bormi? <a href="#" data-tab="login" class="link">Kiring</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ Asosiy oyna ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <button id="menuBtn" class="icon-btn" title="Menyu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <input id="searchInput" class="search" placeholder="Qidiruv" autocomplete="off" />
+      </div>
+      <div id="chatList" class="chat-list"></div>
+    </aside>
+
+    <main id="chat" class="chat wallpaper none">
+      <div class="no-chat"><span>Suhbatni tanlang</span></div>
+      <header class="chat-head">
+        <button id="backBtn" class="back">←</button>
+        <div id="chatPeer" class="chat-peer">
+          <div class="avatar" id="chatAvatar"></div>
+          <div class="peer-text">
+            <div class="title" id="chatTitle"></div>
+            <div class="sub" id="chatSub"></div>
+          </div>
+        </div>
+        <button id="secretBtn" class="icon-btn hidden" title="Maxfiy chat ochish">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </button>
+        <button id="statsBtn" class="icon-btn" title="Chat statistikasi">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </button>
+      </header>
+      <div id="messages" class="messages"></div>
+      <button type="button" id="shield" class="shield">
+        <span class="shield-icon">🔒</span>
+        <b>Maxfiy chat yashirildi</b>
+        <span>Ko'rish uchun shu yerni bosing</span>
+      </button>
+      <form id="sendForm" class="send">
+        <button type="button" id="convertBtn" class="conv-btn" title="Lotin ⇄ Кирилл">A⇄Я</button>
+        <input id="msgInput" placeholder="Xabar yozing..." autocomplete="off" />
+        <button type="submit" class="send-btn">➤</button>
+      </form>
+      <div id="readOnly" class="read-only hidden">Faqat kanal egasi yoza oladi</div>
+    </main>
+  </div>
+
+  <!-- ============ Yon menyu ============ -->
+  <div id="overlay" class="overlay hidden"></div>
+  <nav id="drawer" class="drawer">
+    <div class="drawer-head">
+      <div class="avatar big" id="drawerAvatar"></div>
+      <div class="drawer-name" id="drawerName"></div>
+      <div class="sub" id="drawerSub"></div>
+      <a href="#" id="statusLink" class="link">Emoji-status o'rnatish</a>
+    </div>
+    <div class="menu">
+      <div class="menu-item" data-action="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2 3.4-3 5.5-3s4 1 5.5 3"/></svg>
+        Mening profilim
+      </div>
+      <div class="sep"></div>
+      <div class="menu-item" data-action="group">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.8-3 3.3-5 6.5-5s5.7 2 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.2 2.5 3.5 5"/></svg>
+        Guruh yaratish
+      </div>
+      <div class="menu-item" data-action="channel">
+        <svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 5V5L7 10H4z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></svg>
+        Kanal yaratish
+      </div>
+      <div class="menu-item" data-action="secret">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Maxfiy chat <span class="new-tag">yangi</span>
+      </div>
+      <div class="menu-item" data-action="contacts">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>
+        Kontaktlar
+      </div>
+      <div class="menu-item" data-action="calls">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Qo'ng'iroqlar
+      </div>
+      <div class="menu-item" data-action="saved">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        Saqlanganlar
+      </div>
+      <div class="menu-item" data-action="reminders">
+        <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        Eslatmalar <span class="new-tag">yangi</span>
+      </div>
+      <div class="menu-item" data-action="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Sozlamalar
+      </div>
+      <label class="menu-item">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        Tungi rejim
+        <input type="checkbox" id="darkToggle" class="toggle" />
+      </label>
+    </div>
+  </nav>
+
+  <!-- Xabar menyusi -->
+  <div id="msgMenu" class="msg-menu hidden"></div>
+
+  <!-- Oyna (modal) -->
+  <div id="modalWrap" class="modal-wrap hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="modalTitle"></span>
+        <button id="modalClose" class="icon-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Bildirishnomalar -->
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="translit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
